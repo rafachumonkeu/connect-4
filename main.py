@@ -1,0 +1,86 @@
+from board import Board
+
+def game():
+    board = Board()
+    s = ["X", "O"]
+    turn = 0
+    moves = 0
+    history = []
+    game_not_over = True
+
+    opponent = input("play against computer or player ").lower().strip()
+    difficulty = "smart"
+    if opponent == "computer":
+        difficulty = input("easy or smart AI? ").lower().strip()
+
+    print(board)
+    while moves < 42 and game_not_over:
+        if opponent == "computer" and turn == 1:
+            if difficulty == "easy":
+                col = board.computer_easy() - 1
+            else:
+                col = board.computer_move() - 1
+            print("computer chooses column", col + 1)
+
+        else:
+            choice = input("player " + s[turn] + ", choose a column (1-7) or 'u' to undo: ").lower().strip()
+
+            if choice == "u":
+                if opponent == "computer":
+                    if not any(m[2] == 0 for m in history):
+                        print("nothing to undo")
+                        continue
+
+                    while history:
+                        last_row, last_col, last_turn = history.pop()
+                        board.undo(last_row, last_col)
+                        moves -= 1
+                        if last_turn == 0:
+                            turn = 0
+                            break
+                else:
+                    if not history:
+                        print("nothing to undo")
+                        continue
+                    last_row, last_col, last_turn = history.pop()
+                    board.undo(last_row, last_col)
+                    moves -= 1
+                    turn = last_turn
+
+                print("undid back to your turn!")
+                print(board)
+                continue
+
+            try:
+                col = int(choice) - 1
+                if col < 0 or col > 6:
+                    print("choose a number from 1 to 7")
+                    continue
+            except ValueError:
+                print("please enter an actual number or 'u'")
+                continue
+
+        if board.drop(col, s[turn]):
+            moves += 1
+            for row in range(6):
+                if board.grid[row][col] == s[turn]:
+                    break
+            history.append((row, col, turn))
+            print(board)
+            if board.is_win(row, col):
+                print(s[turn] + " wins")
+                game_not_over = False
+            elif moves == 42:
+                print("game is a draw")
+            else:
+                turn = 1 - turn
+        else:
+            print("full column, choose a different one ")
+
+    Answer = input("do you want to play again? yes or no ")
+    if Answer == "yes":
+        print("restarting")
+        game()
+
+game()
+print("good bye")
