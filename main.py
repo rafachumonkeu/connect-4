@@ -78,7 +78,7 @@ def game():
         else:
             print("full column, choose a different one ")
 
-    Answer = input("do you want to play again? yes or no ")
+    Answer = input("do you want to play again? yes or no ").lower().strip()
     if Answer == "yes":
         print("restarting")
         game()
