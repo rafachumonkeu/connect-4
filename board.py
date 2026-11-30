@@ -173,12 +173,41 @@ class Board:
         for col in valid_cols:
             for row in range(5, -1, -1):
                 if self.grid[row][col] == "*":
-                    self.grid[row][col] = "O"
-
-                    if self.winning_move("X") is None:
-                        safe_moves.append(col + 1)
-
+                    self.grid[row][col] = piece
+                    if self.is_win(row, col):
+                        self.grid[row][col] = "*"
+                        return (100000 + depth if maximizing else -100000 - depth), col
                     self.grid[row][col] = "*"
+                    moves.append((row, col))
+                    break
+
+        orig_alpha = alpha
+        chosen_col = moves[0][1]
+        if maximizing:
+            value = -10**9
+            for row, col in moves:
+                self.grid[row][col] = "O"
+                score, _ = self.minimax(depth - 1, alpha, beta, False, tt, deadline)
+                self.grid[row][col] = "*"
+                if score > value:
+                    value = score
+                    chosen_col = col
+                if value > alpha:
+                    alpha = value
+                if alpha >= beta:
+                    break
+        else:
+            value = 10**9
+            for row, col in moves:
+                self.grid[row][col] = "X"
+                score, _ = self.minimax(depth - 1, alpha, beta, True, tt, deadline)
+                self.grid[row][col] = "*"
+                if score < value:
+                    value = score
+                    chosen_col = col
+                if value < beta:
+                    beta = value
+                if alpha >= beta:
                     break
 
         options = safe_moves if safe_moves else legal
