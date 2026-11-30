@@ -1,14 +1,27 @@
 import random
+import time
+
 class Board:
     def __init__(self):
         self.grid = [["*"] * 7 for _ in range(6)]
+        self.windows = []
+        for r in range(6):
+            for c in range(4):
+                self.windows.append((r * 7 + c, r * 7 + c + 1, r * 7 + c + 2, r * 7 + c + 3))
+        for c in range(7):
+            for r in range(3):
+                self.windows.append((r * 7 + c, (r + 1) * 7 + c, (r + 2) * 7 + c, (r + 3) * 7 + c))
+        for r in range(3):
+            for c in range(4):
+                self.windows.append((r * 7 + c, (r + 1) * 7 + c + 1, (r + 2) * 7 + c + 2, (r + 3) * 7 + c + 3))
+                self.windows.append(((r + 3) * 7 + c, (r + 2) * 7 + c + 1, (r + 1) * 7 + c + 2, r * 7 + c + 3))
+
     def drop(self, col, piece):
         for row in range(5, -1, -1):
             if self.grid[row][col] == "*":
                 self.grid[row][col] = piece
                 return True
         return False
-
 
     def is_full(self, col):
         return self.grid[0][col] != "*"
@@ -270,4 +283,3 @@ class Board:
             text = text + "\n"
         text += "1 2 3 4 5 6 7"
         return text
-
