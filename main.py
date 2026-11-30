@@ -12,7 +12,10 @@ def game():
 
     difficulties = ["smart", "smart"]
     if opponent == "computer":
-        difficulty = input("easy or smart AI? ").lower().strip()
+        difficulties[1] = input("easy or smart AI? ").lower().strip()
+    elif opponent == "ai":
+        difficulties[0] = input("AI 1 (X) - easy or smart? ").lower().strip()
+        difficulties[1] = input("AI 2 (O) - easy or smart? ").lower().strip()
 
     print(board)
     while moves < 42 and game_not_over:
