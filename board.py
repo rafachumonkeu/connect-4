@@ -210,7 +210,10 @@ class Board:
                 if alpha >= beta:
                     break
 
-        options = safe_moves if safe_moves else legal
+        if time.time() <= deadline:
+            flag = 0 if orig_alpha < value < beta else (-1 if value <= orig_alpha else 1)
+            tt[state] = (depth, value, flag, chosen_col)
+        return value, chosen_col
 
     def computer_move(self, piece="O"):
         opponent_piece = "X" if piece == "O" else "O"
