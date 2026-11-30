@@ -8,8 +8,9 @@ def game():
     history = []
     game_not_over = True
 
-    opponent = input("play against computer or player ").lower().strip()
-    difficulty = "smart"
+    opponent = input("play against computer, player, or ai (AI vs AI)? ").lower().strip()
+
+    difficulties = ["smart", "smart"]
     if opponent == "computer":
         difficulty = input("easy or smart AI? ").lower().strip()
 
