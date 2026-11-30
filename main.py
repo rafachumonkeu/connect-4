@@ -29,7 +29,7 @@ def game():
                 col = board.computer_easy() - 1
             else:
                 col = board.computer_move() - 1
-            print("computer chooses column", col + 1)
+            print(f"AI ({s[turn]}) chooses column {col + 1}")
 
         else:
             choice = input("player " + s[turn] + ", choose a column (1-7) or 'u' to undo: ").lower().strip()
