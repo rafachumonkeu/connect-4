@@ -1,5 +1,17 @@
 from board import Board
 
+
+def save_history(history, board, opponent, outcome):
+    pieces = ["X", "O"]
+    with open("history.txt", "a") as f:
+        f.write(f"=== Game ({opponent}) ===\n")
+        for move_num, (row, col, turn) in enumerate(history, start=1):
+            f.write(f"Move {move_num}: Player {pieces[turn]} -> Column {col + 1} (Row {row + 1})\n")
+        f.write(f"Result: {outcome}\n")
+        f.write("Final Board:\n")
+        f.write(str(board) + "\n\n")
+
+
 def game():
     board = Board()
     s = ["X", "O"]
