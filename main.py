@@ -19,8 +19,13 @@ def game():
 
     print(board)
     while moves < 42 and game_not_over:
-        if opponent == "computer" and turn == 1:
-            if difficulty == "easy":
+        is_ai_turn = (opponent == "computer" and turn == 1) or (opponent == "ai")
+
+        if is_ai_turn:
+            if opponent == "ai":
+                input("Press enter to continue. ")
+
+            if difficulties[turn] == "easy":
                 col = board.computer_easy() - 1
             else:
                 col = board.computer_move() - 1
