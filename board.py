@@ -212,31 +212,29 @@ class Board:
 
         options = safe_moves if safe_moves else legal
 
-        for col in options:
-            c = col - 1
-            for row in range(5, -1, -1):
-                if self.grid[row][c] == "*":
-                    self.grid[row][c] = "X"
-                    threats = 0
-                    for next_col in range(7):
-                        if not self.is_full(next_col):
-                            for next_row in range(5, -1, -1):
-                                if self.grid[next_row][next_col] == "*":
-                                    self.grid[next_row][next_col] = "X"
-                                    if self.is_win(next_row, next_col):
-                                        threats += 1
-                                    self.grid[next_row][next_col] = "*"
-                                    break
+    def computer_move(self, piece="O"):
+        opponent_piece = "X" if piece == "O" else "O"
+        winning_col = self.winning_move(piece)
+        if winning_col is not None:
+            return winning_col
+        blocking_col = self.winning_move(opponent_piece)
+        if blocking_col is not None:
+            return blocking_col
 
-                    self.grid[row][c] = "*"
-                    if threats >= 2:
-                        return col
-                    break
-
-        weights = {4: 4, 3: 3, 5: 3, 2: 2, 6: 2, 1: 1, 7: 1}
-        options = safe_moves if safe_moves else legal
-        choices = [c for c in options for _ in range(weights[c])]
-        return random.choice(choices)
+        tt = {}
+        deadline = time.time() + 0.4
+        empty_cells = sum(row.count("*") for row in self.grid)
+        best_col = [c for c in (3, 2, 4, 1, 5, 0, 6) if not self.is_full(c)][0]
+        is_maximizing = (piece == "O")
+        for depth in range(2, empty_cells + 1):
+            val, col = self.minimax(depth, -10**9, 10**9, is_maximizing, tt, deadline)
+            if time.time() > deadline and depth > 4:
+                break
+            if col is not None:
+                best_col = col
+            if abs(val) >= 100000:
+                break
+        return best_col + 1
 
     def check_direction(self, row, col, dr, dc, piece):
         r = row + dr
