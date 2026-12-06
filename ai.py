@@ -126,7 +126,7 @@ class AI:
                 elif bound_type == 1 and cached_score >= beta:
                     return cached_score, cached_best_col
         else:
-            best_c = None
+            cached_best_col = None
 
         col_order = [3, 2, 4, 1, 5, 0, 6]
         if cached_best_col is not None and cached_best_col in col_order:
