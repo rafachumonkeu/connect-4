@@ -18,8 +18,10 @@ class AI:
                 if flat_board[row * 7 + col] == "*":
                     playable_slots.add(row * 7 + col)
                     break
-        for r in range(6):
-            if flat[r * 7 + 3] == "O":
+
+        # Reward controlling the center column
+        for row in range(6):
+            if flat_board[row * 7 + 3] == "O":
                 score += 4
             elif flat[r * 7 + 3] == "X":
                 score -= 4
