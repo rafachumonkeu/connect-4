@@ -170,7 +170,7 @@ class AI:
             best_score = 10**9
             for row, col in candidate_moves:
                 self.board.grid[row][col] = "X"
-                score, _ = self.minimax(depth - 1, alpha, beta, True, tt, deadline)
+                move_score, _ = self.minimax(depth - 1, alpha, beta, True, seen_boards, deadline)
                 self.board.grid[row][col] = "*"
                 if move_score < best_score:
                     best_score = move_score
