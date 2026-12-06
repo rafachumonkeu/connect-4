@@ -11,11 +11,12 @@ class AI:
     def evaluate(self):
         flat = [cell for row in self.board.grid for cell in row]
         score = 0
-        playable_set = set()
-        for c in range(7):
-            for r in range(5, -1, -1):
-                if flat[r * 7 + c] == "*":
-                    playable_set.add(r * 7 + c)
+        # Find the lowest slot in the column (where the piece would land)
+        playable_slots = set()
+        for col in range(7):
+            for row in range(5, -1, -1):
+                if flat_board[row * 7 + col] == "*":
+                    playable_slots.add(row * 7 + col)
                     break
         for r in range(6):
             if flat[r * 7 + 3] == "O":
