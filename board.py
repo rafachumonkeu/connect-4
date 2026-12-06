@@ -3,6 +3,7 @@ import time
 
 class Board:
     def __init__(self):
+        #create 6*7 grid with '*' as empty space
         self.grid = [["*"] * 7 for _ in range(6)]
         self.windows = []
         for r in range(6):
