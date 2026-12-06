@@ -55,11 +55,27 @@ class AI:
                         if cell_val == "*":
                             ai_setup_slots[slot_idx] = ai_setup_slots.get(slot_idx, 0) + 1
 
-        o_live = len(o_threats & playable_set)
-        x_live = len(x_threats & playable_set)
-        if o_live >= 2:
-            score += 120 * (o_live - 1)
-        elif o_live == 1 and len(o_threats) >= 2:
+            elif player_count and not ai_count:
+                if player_count == 3:
+                    empty_slot = (
+                        idx1 if cell1 == "*" else (idx2 if cell2 == "*" else (idx3 if cell3 == "*" else idx4))
+                    )
+                    row = empty_slot // 7
+                    score -= 17 + (7 if row % 2 == 1 else 0) + (14 if empty_slot in playable_slots else 0)
+                    player_threats.add(empty_slot)
+                elif player_count == 2:
+                    score -= 3 + (4 if cell1 == "*" and cell4 == "*" else 0)
+                    for slot_idx, cell_val in ((idx1, cell1), (idx2, cell2), (idx3, cell3), (idx4, cell4)):
+                        if cell_val == "*":
+                            player_setup_slots[slot_idx] = player_setup_slots.get(slot_idx, 0) + 1
+
+        # Bonus for multiple immediate or stacked threats
+        ai_immediate_threats = len(ai_threats & playable_slots)
+        player_immediate_threats = len(player_threats & playable_slots)
+
+        if ai_immediate_threats >= 2:
+            score += 120 * (ai_immediate_threats - 1)
+        elif ai_immediate_threats == 1 and len(ai_threats) >= 2:
             score += 45
         elif len(o_threats) >= 2:
             score += 24 * (len(o_threats) - 1)
