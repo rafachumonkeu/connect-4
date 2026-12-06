@@ -137,7 +137,7 @@ class AI:
         if not open_cols:
             return 0, None
         if depth == 0 or time.time() > deadline:
-            return self.evaluate(), valid_cols[0]
+            return self.evaluate(), open_cols[0]
 
         candidate_moves = []
         current_piece = "O" if is_maximizing else "X"
