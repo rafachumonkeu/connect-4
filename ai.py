@@ -206,6 +206,6 @@ class AI:
                 break
             if col is not None:
                 best_col = col
-            if abs(val) >= 100000:
+            if abs(score) >= 100000:
                 break
         return best_col + 1
