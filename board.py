@@ -49,6 +49,7 @@ class Board:
         return count
 
     def legal_moves(self):
+        #return a list of all columns that are not full aka: legal moves
         legal = []
         for col in range(7):
             if not self.is_full(col):
