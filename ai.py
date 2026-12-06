@@ -157,7 +157,7 @@ class AI:
             value = -10**9
             for row, col in moves:
                 self.board.grid[row][col] = "O"
-                score, _ = self.minimax(depth - 1, alpha, beta, False, tt, deadline)
+                move_score, _ = self.minimax(depth - 1, alpha, beta, False, seen_boards, deadline)
                 self.board.grid[row][col] = "*"
                 if move_score > best_score:
                     best_score = move_score
