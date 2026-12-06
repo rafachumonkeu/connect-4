@@ -143,7 +143,7 @@ class AI:
         for col in open_cols:
             for row in range(5, -1, -1):
                 if self.board.grid[row][col] == "*":
-                    self.board.grid[row][col] = piece
+                    self.board.grid[row][col] = current_piece
                     if self.board.is_win(row, col):
                         self.board.grid[row][col] = "*"
                         return (100000 + depth if maximizing else -100000 - depth), col
