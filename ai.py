@@ -196,11 +196,12 @@ class AI:
 
         tt = {}
         deadline = time.time() + 0.4
-        empty_cells = sum(row.count("*") for row in self.board.grid)
-        best_col = [c for c in (3, 2, 4, 1, 5, 0, 6) if not self.board.is_full(c)][0]
-        is_maximizing = (piece == "O")
-        for depth in range(2, empty_cells + 1):
-            val, col = self.minimax(depth, -10**9, 10**9, is_maximizing, tt, deadline)
+        empty_slots = sum(row.count("*") for row in self.board.grid)
+        best_col = [col for col in (3, 2, 4, 1, 5, 0, 6) if not self.board.is_full(col)][0]
+        is_maximizing = piece == "O"
+
+        for depth in range(2, empty_slots + 1):
+            score, col = self.minimax(depth, -10**9, 10**9, is_maximizing, seen_boards, deadline)
             if time.time() > deadline and depth > 4:
                 break
             if col is not None:
