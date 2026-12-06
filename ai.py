@@ -11,7 +11,6 @@ class AI:
     def evaluate(self):
         flat_board = [cell for row in self.board.grid for cell in row]
         score = 0
-        # Find the lowest slot in the column (where the piece would land)
         playable_slots = set()
         for col in range(7):
             for row in range(5, -1, -1):
@@ -19,7 +18,6 @@ class AI:
                     playable_slots.add(row * 7 + col)
                     break
 
-        # Reward controlling the center column
         for row in range(6):
             if flat_board[row * 7 + 3] == "O":
                 score += 4
