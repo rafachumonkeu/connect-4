@@ -15,6 +15,7 @@ class Board:
         for c in range(7):
             for r in range(3):
                 self.windows.append((r * 7 + c, (r + 1) * 7 + c, (r + 2) * 7 + c, (r + 3) * 7 + c))
+                # diagonal windows
         for r in range(3):
             for c in range(4):
                 self.windows.append((r * 7 + c, (r + 1) * 7 + c + 1, (r + 2) * 7 + c + 2, (r + 3) * 7 + c + 3))
