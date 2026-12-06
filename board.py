@@ -271,7 +271,7 @@ class Board:
         return 0
 
     def is_win(self, row, col):
-        #checks if someone has won
+        #checks if someone has won by checking each direction for 4 or more in a row
         piece = self.grid[row][col]
         directions = [
             (0, 1),
