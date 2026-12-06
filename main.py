@@ -1,4 +1,5 @@
 from board import Board
+from ai import AI
 
 def save_history(history, board, opponent, outcome):
     pieces = ["X", "O"]
