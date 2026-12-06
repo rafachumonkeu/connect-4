@@ -172,11 +172,11 @@ class AI:
                 self.board.grid[row][col] = "X"
                 score, _ = self.minimax(depth - 1, alpha, beta, True, tt, deadline)
                 self.board.grid[row][col] = "*"
-                if score < value:
-                    value = score
-                    chosen_col = col
-                if value < beta:
-                    beta = value
+                if move_score < best_score:
+                    best_score = move_score
+                    best_col = col
+                if best_score < beta:
+                    beta = best_score
                 if alpha >= beta:
                     break
 
