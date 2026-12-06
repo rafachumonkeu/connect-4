@@ -84,8 +84,8 @@ class AI:
             score -= 130 * (player_immediate_threats - 1)
         elif player_immediate_threats == 1 and len(player_threats) >= 2:
             score -= 50
-        elif len(x_threats) >= 2:
-            score -= 26 * (len(x_threats) - 1)
+        elif len(player_threats) >= 2:
+            score -= 26 * (len(player_threats) - 1)
 
         for idx in o_threats:
             if idx >= 7 and (idx - 7) in o_threats:
