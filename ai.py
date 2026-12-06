@@ -87,10 +87,11 @@ class AI:
         elif len(player_threats) >= 2:
             score -= 26 * (len(player_threats) - 1)
 
-        for idx in o_threats:
-            if idx >= 7 and (idx - 7) in o_threats:
-                score += 85 if idx in playable_set else 50
-            if idx <= 34 and (idx + 7) in o_pivots:
+        # check vertical threat possibilites
+        for slot_idx in ai_threats:
+            if slot_idx >= 7 and (slot_idx - 7) in ai_threats:
+                score += 85 if slot_idx in playable_slots else 50
+            if slot_idx <= 34 and (slot_idx + 7) in ai_setup_slots:
                 score += 25
             for x_idx in x_threats:
                 if idx % 7 == x_idx % 7 and idx > x_idx:
