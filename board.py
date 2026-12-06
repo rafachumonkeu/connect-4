@@ -76,6 +76,7 @@ class Board:
         return random.choice(self.legal_moves())
 
     def undo(self, row, col):
+        #clear the specified piece back to '*'
         self.grid[row][col] = "*"
 
     def evaluate(self):
