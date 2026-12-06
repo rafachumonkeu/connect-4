@@ -114,17 +114,17 @@ class AI:
 
         return score
 
-    def minimax(self, depth, alpha, beta, maximizing, tt, deadline):
-        state = (tuple(tuple(r) for r in self.board.grid), maximizing)
-        if state in tt:
-            d, val, flag, best_c = tt[state]
-            if d >= depth:
-                if flag == 0:
-                    return val, best_c
-                elif flag == -1 and val <= alpha:
-                    return val, best_c
-                elif flag == 1 and val >= beta:
-                    return val, best_c
+    def minimax(self, depth, alpha, beta, is_maximizing, seen_boards, deadline):
+        board_key = (tuple(tuple(row) for row in self.board.grid), is_maximizing)
+        if board_key in seen_boards:
+            cached_depth, cached_score, bound_type, cached_best_col = seen_boards[board_key]
+            if cached_depth >= depth:
+                if bound_type == 0:
+                    return cached_score, cached_best_col
+                elif bound_type == -1 and cached_score <= alpha:
+                    return cached_score, cached_best_col
+                elif bound_type == 1 and cached_score >= beta:
+                    return cached_score, cached_best_col
         else:
             best_c = None
 
