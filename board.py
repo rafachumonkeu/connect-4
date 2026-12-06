@@ -7,6 +7,7 @@ class Board:
         self.grid = [["*"] * 7 for _ in range(6)]
         #pre-calculate all possible wins as 1D indices
         self.windows = []
+        #horizontal window
         for r in range(6):
             for c in range(4):
                 self.windows.append((r * 7 + c, r * 7 + c + 1, r * 7 + c + 2, r * 7 + c + 3))
