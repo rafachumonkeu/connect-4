@@ -83,6 +83,7 @@ def game():
         return
 
     board = Board()
+    ai = AI(board)
     s = ["X", "O"]
     turn = 0
     moves = 0
