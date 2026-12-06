@@ -22,6 +22,7 @@ class Board:
                 self.windows.append(((r + 3) * 7 + c, (r + 2) * 7 + c + 1, (r + 1) * 7 + c + 2, r * 7 + c + 3))
 
     def drop(self, col, piece):
+        #place the piece in the lowest possible place in the column
         for row in range(5, -1, -1):
             if self.grid[row][col] == "*":
                 self.grid[row][col] = piece
