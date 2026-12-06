@@ -138,9 +138,9 @@ class AI:
         if depth == 0 or time.time() > deadline:
             return self.evaluate(), valid_cols[0]
 
-        moves = []
-        piece = "O" if maximizing else "X"
-        for col in valid_cols:
+        candidate_moves = []
+        current_piece = "O" if is_maximizing else "X"
+        for col in open_cols:
             for row in range(5, -1, -1):
                 if self.board.grid[row][col] == "*":
                     self.board.grid[row][col] = piece
