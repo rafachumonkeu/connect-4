@@ -149,7 +149,7 @@ class AI:
                         self.board.grid[row][col] = "*"
                         return (100000 + depth if is_maximizing else -100000 - depth), col
                     self.board.grid[row][col] = "*"
-                    moves.append((row, col))
+                    candidate_moves.append((row, col))
                     break
 
         initial_alpha = alpha
