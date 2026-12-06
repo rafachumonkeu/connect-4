@@ -9,7 +9,7 @@ class AI:
         return random.choice(self.board.legal_moves())
 
     def evaluate(self):
-        flat = [cell for row in self.board.grid for cell in row]
+        flat_board = [cell for row in self.board.grid for cell in row]
         score = 0
         # Find the lowest slot in the column (where the piece would land)
         playable_slots = set()
@@ -69,7 +69,6 @@ class AI:
                         if cell_val == "*":
                             player_setup_slots[slot_idx] = player_setup_slots.get(slot_idx, 0) + 1
 
-        # Bonus for multiple immediate or stacked threats
         ai_immediate_threats = len(ai_threats & playable_slots)
         player_immediate_threats = len(player_threats & playable_slots)
 
@@ -93,24 +92,27 @@ class AI:
                 score += 85 if slot_idx in playable_slots else 50
             if slot_idx <= 34 and (slot_idx + 7) in ai_setup_slots:
                 score += 25
-            for x_idx in x_threats:
-                if idx % 7 == x_idx % 7 and idx > x_idx:
+            for opp_slot_idx in player_threats:
+                if slot_idx % 7 == opp_slot_idx % 7 and slot_idx > opp_slot_idx:
                     score += 28
-        for idx in x_threats:
-            if idx >= 7 and (idx - 7) in x_threats:
-                score -= 95 if idx in playable_set else 55
-            if idx <= 34 and (idx + 7) in x_pivots:
+
+        for slot_idx in player_threats:
+            if slot_idx >= 7 and (slot_idx - 7) in player_threats:
+                score -= 95 if slot_idx in playable_slots else 55
+            if slot_idx <= 34 and (slot_idx + 7) in player_setup_slots:
                 score -= 25
-            for o_idx in o_threats:
-                if idx % 7 == o_idx % 7 and idx > o_idx:
+            for ai_slot_idx in ai_threats:
+                if slot_idx % 7 == ai_slot_idx % 7 and slot_idx > ai_slot_idx:
                     score -= 28
 
-        for idx, cnt in o_pivots.items():
-            if cnt >= 2:
-                score += (20 if idx in playable_set else 12) * (cnt - 1)
-        for idx, cnt in x_pivots.items():
-            if cnt >= 2:
-                score -= (22 if idx in playable_set else 13) * (cnt - 1)
+        # Reward overlapping two-in-a-row setups
+        for slot_idx, overlap_count in ai_setup_slots.items():
+            if overlap_count >= 2:
+                score += (20 if slot_idx in playable_slots else 12) * (overlap_count - 1)
+
+        for slot_idx, overlap_count in player_setup_slots.items():
+            if overlap_count >= 2:
+                score -= (22 if slot_idx in playable_slots else 13) * (overlap_count - 1)
 
         return score
 
