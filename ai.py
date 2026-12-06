@@ -194,7 +194,7 @@ class AI:
         if blocking_col is not None:
             return blocking_col
 
-        tt = {}
+        seen_boards = {}
         deadline = time.time() + 0.4
         empty_slots = sum(row.count("*") for row in self.board.grid)
         best_col = [col for col in (3, 2, 4, 1, 5, 0, 6) if not self.board.is_full(col)][0]
