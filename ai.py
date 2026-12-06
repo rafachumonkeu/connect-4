@@ -80,9 +80,9 @@ class AI:
         elif len(ai_threats) >= 2:
             score += 24 * (len(ai_threats) - 1)
 
-        if x_live >= 2:
-            score -= 130 * (x_live - 1)
-        elif x_live == 1 and len(x_threats) >= 2:
+        if player_immediate_threats >= 2:
+            score -= 130 * (player_immediate_threats - 1)
+        elif player_immediate_threats == 1 and len(player_threats) >= 2:
             score -= 50
         elif len(x_threats) >= 2:
             score -= 26 * (len(x_threats) - 1)
