@@ -107,7 +107,7 @@ def game():
             if difficulties[turn] == "easy":
                 col = ai.computer_easy() - 1
             else:
-                col = board.computer_move(s[turn]) - 1
+                col = ai.computer_move(s[turn]) - 1
             print(f"AI ({s[turn]}) chooses column {col + 1}")
 
         else:
