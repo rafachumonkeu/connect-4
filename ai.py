@@ -128,12 +128,13 @@ class AI:
         else:
             best_c = None
 
-        order = [3, 2, 4, 1, 5, 0, 6]
-        if best_c is not None and best_c in order:
-            order.remove(best_c)
-            order.insert(0, best_c)
-        valid_cols = [c for c in order if self.board.grid[0][c] == "*"]
-        if not valid_cols:
+        col_order = [3, 2, 4, 1, 5, 0, 6]
+        if cached_best_col is not None and cached_best_col in col_order:
+            col_order.remove(cached_best_col)
+            col_order.insert(0, cached_best_col)
+
+        open_cols = [col for col in col_order if self.board.grid[0][col] == "*"]
+        if not open_cols:
             return 0, None
         if depth == 0 or time.time() > deadline:
             return self.evaluate(), valid_cols[0]
