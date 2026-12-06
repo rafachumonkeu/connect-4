@@ -151,11 +151,12 @@ class AI:
                     moves.append((row, col))
                     break
 
-        orig_alpha = alpha
-        chosen_col = moves[0][1]
-        if maximizing:
-            value = -10**9
-            for row, col in moves:
+        initial_alpha = alpha
+        best_col = candidate_moves[0][1]
+
+        if is_maximizing:
+            best_score = -10**9
+            for row, col in candidate_moves:
                 self.board.grid[row][col] = "O"
                 move_score, _ = self.minimax(depth - 1, alpha, beta, False, seen_boards, deadline)
                 self.board.grid[row][col] = "*"
