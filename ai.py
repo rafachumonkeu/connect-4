@@ -23,7 +23,7 @@ class AI:
         for row in range(6):
             if flat_board[row * 7 + 3] == "O":
                 score += 4
-            elif flat[r * 7 + 3] == "X":
+            elif flat_board[row * 7 + 3] == "X":
                 score -= 4
 
         o_threats = set()
