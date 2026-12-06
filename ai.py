@@ -77,8 +77,8 @@ class AI:
             score += 120 * (ai_immediate_threats - 1)
         elif ai_immediate_threats == 1 and len(ai_threats) >= 2:
             score += 45
-        elif len(o_threats) >= 2:
-            score += 24 * (len(o_threats) - 1)
+        elif len(ai_threats) >= 2:
+            score += 24 * (len(ai_threats) - 1)
 
         if x_live >= 2:
             score -= 130 * (x_live - 1)
