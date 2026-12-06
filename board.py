@@ -34,6 +34,7 @@ class Board:
         return self.grid[0][col] != "*"
 
     def count_winning_moves(self, piece):
+        #count how many columns give an immediate win on the next turn
         count = 0
         for col in range(7):
             if self.is_full(col):
