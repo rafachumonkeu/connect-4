@@ -57,6 +57,7 @@ class Board:
         return legal
 
     def winning_move(self, piece):
+        #gives the first column that gives an immediate win
         for col in range(7):
             if self.is_full(col):
                 continue
