@@ -167,8 +167,8 @@ class AI:
                 if alpha >= beta:
                     break
         else:
-            value = 10**9
-            for row, col in moves:
+            best_score = 10**9
+            for row, col in candidate_moves:
                 self.board.grid[row][col] = "X"
                 score, _ = self.minimax(depth - 1, alpha, beta, True, tt, deadline)
                 self.board.grid[row][col] = "*"
