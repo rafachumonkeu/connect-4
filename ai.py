@@ -41,32 +41,19 @@ class AI:
             ai_count = (cell1 == "O") + (cell2 == "O") + (cell3 == "O") + (cell4 == "O")
             player_count = (cell1 == "X") + (cell2 == "X") + (cell3 == "X") + (cell4 == "X")
 
-        for a, b, c, d in self.board.windows:
-            va, vb, vc, vd = flat[a], flat[b], flat[c], flat[d]
-            o_cnt = (va == "O") + (vb == "O") + (vc == "O") + (vd == "O")
-            x_cnt = (va == "X") + (vb == "X") + (vc == "X") + (vd == "X")
-            if o_cnt and not x_cnt:
-                if o_cnt == 3:
-                    emp = a if va == "*" else (b if vb == "*" else (c if vc == "*" else d))
-                    r = emp // 7
-                    score += 15 + (7 if r % 2 == 0 else 0) + (12 if emp in playable_set else 0)
-                    o_threats.add(emp)
-                elif o_cnt == 2:
-                    score += 3 + (4 if va == "*" and vd == "*" else 0)
-                    for idx, val in ((a, va), (b, vb), (c, vc), (d, vd)):
-                        if val == "*":
-                            o_pivots[idx] = o_pivots.get(idx, 0) + 1
-            elif x_cnt and not o_cnt:
-                if x_cnt == 3:
-                    emp = a if va == "*" else (b if vb == "*" else (c if vc == "*" else d))
-                    r = emp // 7
-                    score -= 17 + (7 if r % 2 == 1 else 0) + (14 if emp in playable_set else 0)
-                    x_threats.add(emp)
-                elif x_cnt == 2:
-                    score -= 3 + (4 if va == "*" and vd == "*" else 0)
-                    for idx, val in ((a, va), (b, vb), (c, vc), (d, vd)):
-                        if val == "*":
-                            x_pivots[idx] = x_pivots.get(idx, 0) + 1
+            if ai_count and not player_count:
+                if ai_count == 3:
+                    empty_slot = (
+                        idx1 if cell1 == "*" else (idx2 if cell2 == "*" else (idx3 if cell3 == "*" else idx4))
+                    )
+                    row = empty_slot // 7
+                    score += 15 + (7 if row % 2 == 0 else 0) + (12 if empty_slot in playable_slots else 0)
+                    ai_threats.add(empty_slot)
+                elif ai_count == 2:
+                    score += 3 + (4 if cell1 == "*" and cell4 == "*" else 0)
+                    for slot_idx, cell_val in ((idx1, cell1), (idx2, cell2), (idx3, cell3), (idx4, cell4)):
+                        if cell_val == "*":
+                            ai_setup_slots[slot_idx] = ai_setup_slots.get(slot_idx, 0) + 1
 
         o_live = len(o_threats & playable_set)
         x_live = len(x_threats & playable_set)
