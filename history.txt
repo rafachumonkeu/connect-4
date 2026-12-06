@@ -1,0 +1,47 @@
+=== Game (ai) ===
+Move 1: Player X -> Column 3 (Row 6)
+Move 2: Player O -> Column 3 (Row 5)
+Move 3: Player X -> Column 3 (Row 4)
+Move 4: Player O -> Column 3 (Row 3)
+Move 5: Player X -> Column 4 (Row 6)
+Move 6: Player O -> Column 2 (Row 6)
+Move 7: Player X -> Column 5 (Row 6)
+Move 8: Player O -> Column 6 (Row 6)
+Move 9: Player X -> Column 4 (Row 5)
+Move 10: Player O -> Column 4 (Row 4)
+Move 11: Player X -> Column 5 (Row 5)
+Move 12: Player O -> Column 4 (Row 3)
+Move 13: Player X -> Column 3 (Row 2)
+Move 14: Player O -> Column 4 (Row 2)
+Move 15: Player X -> Column 4 (Row 1)
+Move 16: Player O -> Column 3 (Row 1)
+Move 17: Player X -> Column 2 (Row 5)
+Move 18: Player O -> Column 7 (Row 6)
+Move 19: Player X -> Column 6 (Row 5)
+Move 20: Player O -> Column 7 (Row 5)
+Move 21: Player X -> Column 6 (Row 4)
+Move 22: Player O -> Column 6 (Row 3)
+Move 23: Player X -> Column 6 (Row 2)
+Move 24: Player O -> Column 6 (Row 1)
+Move 25: Player X -> Column 7 (Row 4)
+Move 26: Player O -> Column 7 (Row 3)
+Move 27: Player X -> Column 7 (Row 2)
+Move 28: Player O -> Column 7 (Row 1)
+Move 29: Player X -> Column 1 (Row 6)
+Move 30: Player O -> Column 1 (Row 5)
+Move 31: Player X -> Column 2 (Row 4)
+Move 32: Player O -> Column 2 (Row 3)
+Move 33: Player X -> Column 2 (Row 2)
+Move 34: Player O -> Column 2 (Row 1)
+Move 35: Player X -> Column 5 (Row 4)
+Move 36: Player O -> Column 5 (Row 3)
+Result: O wins
+Final Board:
+* O O X * O O 
+* X X O * X X 
+* O O O O O O 
+* X X O X X X 
+O X O X X X O 
+X O X X X O O 
+1 2 3 4 5 6 7
+
