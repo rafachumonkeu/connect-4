@@ -26,10 +26,20 @@ class AI:
             elif flat_board[row * 7 + 3] == "X":
                 score -= 4
 
-        o_threats = set()
-        x_threats = set()
-        o_pivots = {}
-        x_pivots = {}
+        ai_threats = set()
+        player_threats = set()
+        ai_setup_slots = {}
+        player_setup_slots = {}
+
+        for idx1, idx2, idx3, idx4 in self.board.windows:
+            cell1, cell2, cell3, cell4 = (
+                flat_board[idx1],
+                flat_board[idx2],
+                flat_board[idx3],
+                flat_board[idx4],
+            )
+            ai_count = (cell1 == "O") + (cell2 == "O") + (cell3 == "O") + (cell4 == "O")
+            player_count = (cell1 == "X") + (cell2 == "X") + (cell3 == "X") + (cell4 == "X")
 
         for a, b, c, d in self.board.windows:
             va, vb, vc, vd = flat[a], flat[b], flat[c], flat[d]
