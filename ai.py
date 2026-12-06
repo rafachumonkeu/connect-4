@@ -181,9 +181,10 @@ class AI:
                     break
 
         if time.time() <= deadline:
-            flag = 0 if orig_alpha < value < beta else (-1 if value <= orig_alpha else 1)
-            tt[state] = (depth, value, flag, chosen_col)
-        return value, chosen_col
+            bound_type = 0 if initial_alpha < best_score < beta else (-1 if best_score <= initial_alpha else 1)
+            seen_boards[board_key] = (depth, best_score, bound_type, best_col)
+
+        return best_score, best_col
 
     def computer_move(self, piece="O"):
         opponent_piece = "X" if piece == "O" else "O"
