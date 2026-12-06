@@ -30,6 +30,7 @@ class Board:
         return False
 
     def is_full(self, col):
+        #a column is full if its top row isn't empty
         return self.grid[0][col] != "*"
 
     def count_winning_moves(self, piece):
