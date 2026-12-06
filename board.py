@@ -5,6 +5,7 @@ class Board:
     def __init__(self):
         #create 6*7 grid with '*' as empty space
         self.grid = [["*"] * 7 for _ in range(6)]
+        #pre-calculate all possible wins as 1D indices
         self.windows = []
         for r in range(6):
             for c in range(4):
